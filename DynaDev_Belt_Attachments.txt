@@ -1,1 +1,19 @@
 1.0.1
+
+Debug Prints Added 
+
+Commands
+
+| `/testweaponlist` | Client | Lists all configured weapons. | Prints every weapon hash name registered in `Config.Categories` along with its target bone and `alwaysAttached` setting to the F8 console. |
+
+| `/testweaponattach [weapon_name]` | Client | Force-attaches a weapon prop for solo testing. | Gives your character the specified weapon (defaults to `weapon_lasso` if omitted), holsters your hands to `WEAPON_UNARMED`, and forces the configured prop onto your ped so you can inspect bone placement alone. |
+
+| `/testweapondetach` | Client | Clears all test weapons and props. | Removes any weapons given via `/testweaponattach`, detaches all local props, and resets your `attachedWeapons` state bag. |
+
+| `/testweaponsync` | Server / Client | Inspects live OneSync state bag data. | Prints your active `attachedWeapons` state bag payload to the server console (or all online players' payloads when run from the live server console) to verify multiplayer replication without needing a second tester. |
+
+### Solo Testing Workflow
+1. Run `/testweaponlist` in-game to see available weapon names in your F8 console.
+2. Run `/testweaponattach weapon_bow` or `/testweaponattach weapon_lasso` to preview the prop on your character.
+3. Run `/testweaponsync` to confirm your state bag is replicating properly.
+4. Run `/testweapondetach` to clean up, then set `Config.Debug = false` and restart the resource before players join.
